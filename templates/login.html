@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <meta name="theme-color" content="#ffd93d">
+  <meta name="theme-color" content="#eef3fb">
   <title>Masuk | AL-CIVIL Warehouse</title>
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/icon.svg') }}">
@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=10) }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css', v=6) }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/brutalist.css', v=1) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=11) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css', v=7) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/glass.css', v=1) }}">
   <style>
     body {
       min-height: 100vh;
@@ -22,7 +22,6 @@
       justify-content: center;
       align-items: center;
       padding: 1.5rem 1rem;
-      background: var(--nb-paper);
     }
     .login-container {
       width: 100%;
@@ -36,36 +35,44 @@
       width: 64px;
       height: 64px;
       margin: 0 auto 0.75rem auto;
-      background: var(--nb-yellow);
-      border: 3px solid var(--nb-ink);
-      box-shadow: 4px 4px 0 var(--nb-ink);
-      border-radius: 4px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.45));
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 18px 36px -22px rgba(79, 124, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 2rem;
     }
     .login-brand h1 {
-      font-family: 'Archivo Black', 'Space Grotesk', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.85rem;
-      color: var(--nb-ink);
-      letter-spacing: -0.5px;
+      color: var(--text-main);
+      letter-spacing: -0.04em;
       margin: 0;
       line-height: 1.2;
     }
     .login-brand p {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #555;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
       margin: 0.35rem 0 0 0;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.12em;
     }
     .login-card {
-      background: var(--nb-white);
-      border: 3px solid var(--nb-ink);
-      box-shadow: 6px 6px 0 var(--nb-ink);
-      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 32px 70px -36px rgba(30, 42, 68, 0.45);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border-radius: 22px;
       padding: 2rem 1.75rem;
     }
     .password-wrapper {
@@ -83,25 +90,27 @@
       border: none;
       cursor: pointer;
       font-size: 1.15rem;
-      color: #666;
+      color: var(--text-muted);
       padding: 0.25rem 0.5rem;
       line-height: 1;
     }
     .default-hint {
       margin-top: 1.5rem;
-      background: var(--nb-yellow-soft);
-      border: 2px solid var(--nb-ink);
-      box-shadow: 3px 3px 0 var(--nb-ink);
+      background: rgba(255, 244, 214, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
       padding: 0.85rem 1rem;
-      border-radius: 4px;
+      border-radius: 14px;
       font-size: 0.82rem;
-      color: var(--nb-ink);
+      color: var(--text-secondary);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .login-footer-info {
       text-align: center;
       margin-top: 1.5rem;
       font-size: 0.75rem;
-      color: #666;
+      color: var(--text-muted);
       font-weight: 600;
     }
   </style>
@@ -134,7 +143,7 @@
 
     <!-- Login Card -->
     <div class="login-card">
-      <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 1.25rem 0; color: var(--nb-ink); border-bottom: 2px solid var(--nb-ink); padding-bottom: 0.5rem;">
+      <h2 style="font-size: 1.2rem; font-weight: 700; margin: 0 0 1.25rem 0; color: var(--text-main); border-bottom: 1px solid var(--glass-line); padding-bottom: 0.6rem;">
         🔐 Masuk ke Sistem
       </h2>
 
@@ -145,7 +154,7 @@
         {% endif %}
 
         <div class="form-group" style="margin-bottom: 1.15rem;">
-          <label style="display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--nb-ink);">
+          <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.4rem; color: var(--text-secondary);">
             👤 Username
           </label>
           <input type="text"
@@ -160,7 +169,7 @@
         </div>
 
         <div class="form-group" style="margin-bottom: 1.4rem;">
-          <label style="display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--nb-ink);">
+          <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.4rem; color: var(--text-secondary);">
             🔑 Password
           </label>
           <div class="password-wrapper">
@@ -187,7 +196,7 @@
       <div class="default-hint">
         <div style="font-weight: 800; font-size: 0.85rem; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between;">
           <span>💡 Akun Bawaan Sistem</span>
-          <button type="button" onclick="fillDefaultCredentials()" class="btn btn-sm btn-outline" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; background: var(--nb-white);">
+          <button type="button" onclick="fillDefaultCredentials()" class="btn btn-sm btn-outline" style="font-size: 0.72rem; padding: 0.2rem 0.5rem;">
             Isi Otomatis
           </button>
         </div>

@@ -68,7 +68,7 @@
         <tr style="border-bottom: 1px solid #e2e8f0; {% if not u.is_active %}opacity: 0.65; background: #f8fafc;{% endif %}">
           <td style="padding: 0.85rem 1rem;">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <div style="width: 38px; height: 38px; border-radius: 4px; background: {% if u.role == 'admin' %}var(--nb-yellow){% else %}var(--nb-blue-soft){% endif %}; border: 2px solid var(--nb-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: var(--nb-ink);">
+              <div style="width: 38px; height: 38px; border-radius: 11px; background: {% if u.role == 'admin' %}rgba(240, 180, 90, 0.18){% else %}rgba(79, 124, 255, 0.14){% endif %}; border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: var(--text-main);">
                 {{ (u.display_name or u.username)[:2]|upper }}
               </div>
               <div>
@@ -145,7 +145,7 @@
       <div class="card" style="margin: 0; padding: 1rem; {% if not u.is_active %}opacity: 0.7; background: #f8fafc;{% endif %}">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.75rem;">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
-            <div style="width: 36px; height: 36px; border-radius: 4px; background: {% if u.role == 'admin' %}var(--nb-yellow){% else %}var(--nb-blue-soft){% endif %}; border: 2px solid var(--nb-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--nb-ink);">
+            <div style="width: 36px; height: 36px; border-radius: 11px; background: {% if u.role == 'admin' %}rgba(240, 180, 90, 0.18){% else %}rgba(79, 124, 255, 0.14){% endif %}; border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--text-main);">
               {{ (u.display_name or u.username)[:2]|upper }}
             </div>
             <div>

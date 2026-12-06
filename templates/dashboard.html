@@ -33,7 +33,7 @@
         <div class="kpi-label">Total Material (SKU)</div>
         <div class="kpi-value">{{ total_sku }}</div>
         <div class="kpi-sub">
-          <span class="badge" style="background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.35);">Aktif di Katalog</span>
+          <span class="badge">Aktif di Katalog</span>
         </div>
       </div>
       <div class="kpi-icon">🏗️</div>
@@ -44,7 +44,7 @@
         <div class="kpi-label">Total Nilai Aset Gudang</div>
         <div class="kpi-value kpi-value-sm">{{ total_asset_val | rupiah }}</div>
         <div class="kpi-sub">
-          <span class="badge" style="background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.35);">Valuasi Stok Terkini</span>
+          <span class="badge">Valuasi Stok Terkini</span>
         </div>
       </div>
       <div class="kpi-icon">💰</div>
@@ -55,7 +55,7 @@
         <div class="kpi-label">Transaksi Hari Ini</div>
         <div class="kpi-value">{{ today_transactions }}</div>
         <div class="kpi-sub">
-          <span class="badge" style="background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.35);">Surat Jalan &amp; Penerimaan</span>
+          <span class="badge">Surat Jalan &amp; Penerimaan</span>
         </div>
       </div>
       <div class="kpi-icon">🚚</div>
@@ -68,9 +68,9 @@
         <div class="kpi-value">{{ total_critical }}</div>
         <div class="kpi-sub">
           {% if total_critical > 0 %}
-            <span class="badge" style="background: #ffffff; color: #e11d48; font-weight: 800;">Perlu Pengadaan</span>
+            <span class="badge" style="color: var(--danger-text); font-weight: 800;">Perlu Pengadaan</span>
           {% else %}
-            <span class="badge" style="background: rgba(255,255,255,0.25); color: #fff;">Stok Aman</span>
+            <span class="badge">Stok Aman</span>
           {% endif %}
         </div>
       </div>

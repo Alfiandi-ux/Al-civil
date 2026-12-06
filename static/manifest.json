@@ -4,8 +4,8 @@
   "description": "Sistem Manajemen Gudang & Logistik Material Teknik Sipil",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#f7f1e3",
-  "theme_color": "#ffd93d",
+  "background_color": "#eef3fb",
+  "theme_color": "#eef3fb",
   "orientation": "any",
   "icons": [
     {

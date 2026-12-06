@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <meta name="theme-color" content="#ffd93d">
+  <meta name="theme-color" content="#eef3fb">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,67 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=10) }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css', v=6) }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/brutalist.css', v=1) }}">
-  <style>
-    .nav-user-box {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--nb-paper-2, #fffdf6);
-      border: 2px solid var(--nb-ink, #000);
-      box-shadow: 2px 2px 0 var(--nb-ink, #000);
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-    }
-    .nav-user-avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 3px;
-      background: var(--nb-yellow, #ffd93d);
-      border: 1.5px solid var(--nb-ink, #000);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--nb-ink, #000);
-    }
-    .nav-user-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--nb-ink, #000);
-      max-width: 120px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .nav-btn-icon {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 0.88rem;
-      padding: 0.2rem 0.35rem;
-      border-radius: 3px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--nb-ink, #000);
-      text-decoration: none;
-    }
-    .nav-btn-icon:hover {
-      background: #e2e8f0;
-    }
-    .mobile-drawer-user {
-      background: var(--nb-yellow-soft, #fff3b8);
-      border: 2px solid var(--nb-ink, #000);
-      box-shadow: 3px 3px 0 var(--nb-ink, #000);
-      padding: 0.85rem;
-      margin-bottom: 1rem;
-      border-radius: 4px;
-    }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=11) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css', v=7) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/glass.css', v=1) }}">
   {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -255,7 +197,7 @@
   <div class="mobile-drawer no-print" id="mobileDrawer">
     <div class="mobile-drawer-header">
       <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <div class="brand-icon" style="width: 36px; height: 36px; font-size: 0.9rem; border-radius: 4px;">AL</div>
+        <div class="brand-icon" style="width: 36px; height: 36px; font-size: 0.9rem; border-radius: 11px;">AL</div>
         <div>
           <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-main);">Menu Navigasi</div>
           <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">AL-CIVIL WMS</div>
@@ -286,11 +228,11 @@
           </span>
         </div>
         <div style="display: flex; gap: 0.4rem; margin-top: 0.6rem;">
-          <a href="{{ url_for('account') }}" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center; font-size: 0.75rem; background: var(--nb-white);">
+          <a href="{{ url_for('account') }}" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center; font-size: 0.75rem;">
             👤 Akun Saya
           </a>
           {% if is_admin %}
-          <a href="{{ url_for('users_view') }}" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center; font-size: 0.75rem; background: var(--nb-white);">
+          <a href="{{ url_for('users_view') }}" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center; font-size: 0.75rem;">
             👥 Pengguna
           </a>
           {% endif %}

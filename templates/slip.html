@@ -59,7 +59,7 @@
       </div>
 
       <div class="slip-doc-meta">
-        <div style="display: inline-block; background: {% if tx.type == 'OUT' %}#2f5cff{% elif tx.type == 'IN' %}#c4f042{% else %}#ffd93d{% endif %}; color: {% if tx.type == 'OUT' %}#ffffff{% else %}#0a0a0a{% endif %}; padding: 0.4rem 1rem; border-radius: 2px; border: 2px solid #0a0a0a; box-shadow: 2px 2px 0 #0a0a0a; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem;">
+        <div style="display: inline-block;" class="slip-type-badge {% if tx.type == 'OUT' %}out{% elif tx.type == 'IN' %}in{% else %}adj{% endif %}">
           {% if tx.type == 'OUT' %}
             SURAT JALAN RESMI
           {% elif tx.type == 'IN' %}
@@ -148,8 +148,8 @@
     </div>
 
     <!-- Terms / Instruksi Mutu -->
-    <div style="font-size: 0.72rem; color: #2a2a2a; line-height: 1.5; border: 3px solid #0a0a0a; background: #ffd93d; padding: 0.65rem 0.75rem; border-radius: 2px; box-shadow: 3px 3px 0 #0a0a0a; margin-bottom: 2rem;">
-      <strong style="color: #0a0a0a;">Instruksi Mutu &amp; K3:</strong>
+    <div class="slip-k3-note" style="font-size: 0.72rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 2rem;">
+      <strong style="color: var(--text-main);">Instruksi Mutu &amp; K3:</strong>
       Seluruh material yang dikirim wajib diperiksa fisik, sertifikat uji tarik/tekan baja &amp; tanggal kadaluarsa semen sebelum ditandatangani. Segala komplain atau selisih kuantitas harus dicatat pada lembar berita acara dalam tempo maksimal 1&times;24 jam sejak kedatangan di lokasi proyek.
     </div>
 
